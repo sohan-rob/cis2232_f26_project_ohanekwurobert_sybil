@@ -7,11 +7,11 @@ html{
 :root {
     /*Variable for team color*/
     /*light ac3e37 main 770711 dark 470000*/
-    --main-color-light: #9c9a9a ;
-    --main-color-primary: #9c9a9a ;
+    --main-color-light: #800020 ;
+    --main-color-primary: #800020 ;
     --main-color-dark: #000000;
     --main-color-text: #ffffff;
-    --main-color-bright:#800020;
+    --main-color-bright:#F3E6DF;
 
 }
 
@@ -174,7 +174,7 @@ TODO: change to html instead of using root.*/
 
 /*better constrast, otherwise you can't see anything on a bad monitor.'*/
 body,p,strong,th{
-    color: #000 !important
+    color: #F3E6DF !important
 }
 
 

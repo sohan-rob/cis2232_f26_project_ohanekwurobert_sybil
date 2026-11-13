@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Outstanding Balances Report</title>
+</head>
+<body>
+<style scoped="scoped">
+    input:not(.hidden) {
+        display: inline-block;
+        float: right;
+    }
+
+    .cd {
+        color: #F00 !important;
+        font-weight: bold;
+        margin-bottom: -48px;
+    }
+
+    label {
+        margin-right: 8px;
+    }
+</style>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+<div class="container has-text-centered">
+    <h2 class="title is-2">Outstanding Balances Report</h2>
+
+    <!-- Report Input Form -->
+    <form th:action="@{/report/outstandingBalances/submit}" th:object="${reportInput}" method="post" class="wbb"
+          style="display:inline-block;text-align:left!important">
+        <label for="minimumBalance">Minimum Balance ($): </label>
+        <input type="number" step="0.01" id="minimumBalance" th:field="*{minimumBalance}" required="required" />
+        <br></br>
+        <button type="submit" style="display:block;margin-top:24px!important" class="centered button">Submit</button>
+    </form>
+
+    <!-- Error or Status Message -->
+    <p class="cd" th:if="${not #strings.isEmpty(message)}" th:text="${message}"></p>
+    <br></br>
+
+    <!-- Results Table -->
+    <div th:if="${reportInput.members != null and not #lists.isEmpty(reportInput.members)}">
+        <table class="wbb centered table is-striped is-hoverable">
+            <thead>
+            <tr>
+                <th>Member Name</th>
+                <th>Join Date</th>
+                <th>Monthly Dues Rate</th>
+                <th>Months Active</th>
+                <th>Months Paid</th>
+                <th>Missed Meetings</th>
+                <th>Actual Balance ($)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${reportInput.members}">
+                <td th:text="${item.memberName}"></td>
+                <td th:text="${item.joinDate}"></td>
+                <td th:text="${#numbers.formatCurrency(item.monthlyDuesRate)}"></td>
+                <td th:text="${item.monthsActive}"></td>
+                <td th:text="${item.monthsPaid}"></td>
+                <td th:text="${item.missedMeetings}"></td>
+                <td th:text="${#numbers.formatCurrency(item.actualBalance)}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Summary Section -->
+        <div style="margin-top: 30px; font-weight: bold; font-size: 1.1rem;">
+            <p>Total Members Listed: <span th:text="${reportInput.memberCount}"></span></p>
+            <p>Total Amount Owed: <span th:text="${#numbers.formatCurrency(reportInput.totalOwed)}"></span></p>
+        </div>
+
+        <!-- Bar Chart Section -->
+        <div style="width: 80%; max-width: 800px; margin: 40px auto;">
+            <canvas id="balanceChart"></canvas>
+        </div>
+
+        <!-- Chart.js Integration -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            const members = /*[[${reportInput.members}]]*/ [];
+            const names = members.map(m => m.memberName);
+            const balances = members.map(m => m.actualBalance);
+
+            const ctx = document.getElementById('balanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: names,
+                    datasets: [{
+                        label: 'Actual Balance ($)',
+                        data: balances,
+                        backgroundColor: 'rgba(128, 0, 32, 0.75)', // Burgundy (#800020)
+                        borderColor: 'rgba(128, 0, 32, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Member Actual Balances'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            /*]]>*/
+        </script>
+    </div>
+
+</div>
+
+<br></br>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>
