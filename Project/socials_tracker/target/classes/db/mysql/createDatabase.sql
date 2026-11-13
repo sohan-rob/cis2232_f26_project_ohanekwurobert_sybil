@@ -3,7 +3,7 @@
 # CREATE DATABASE yourusername_club_dues_w26;
 # use yourusername_club_dues_w26;
 
-#For localhost
+# For localhost
 DROP DATABASE IF EXISTS cis2232_club_dues;
 CREATE DATABASE cis2232_club_dues;
 use cis2232_club_dues;
@@ -13,7 +13,7 @@ use cis2232_club_dues;
 -- Club Dues Tracker project.
 -- ----------------------------------------------------------------------------
 
-CREATE TABLE ClubMemberDues
+CREATE TABLE Member
 (
     id              int(5),
     memberName      varchar(50) NOT NULL COMMENT 'Full name of the club member',
@@ -25,17 +25,17 @@ CREATE TABLE ClubMemberDues
     actualBalance   double COMMENT 'Calculated total balance/amount owed'
 ) COMMENT 'This table holds club member dues details';
 
-ALTER TABLE ClubMemberDues
+ALTER TABLE Member
     ADD PRIMARY KEY (id);
-ALTER TABLE ClubMemberDues
+ALTER TABLE Member
     MODIFY id int(4) NOT NULL AUTO_INCREMENT COMMENT 'This is the primary key',
     AUTO_INCREMENT = 1;
 
 -- ----------------------------------------------------------------------------
 -- Sample data
 -- ----------------------------------------------------------------------------
-INSERT INTO ClubMemberDues (id, memberName, joinDate, monthlyDuesRate, monthsActive,
-                            monthsPaid, missedMeetings, actualBalance)
+INSERT INTO Member (id, memberName, joinDate, monthlyDuesRate, monthsActive,
+                    monthsPaid, missedMeetings, actualBalance)
 VALUES (1, 'Maria Smith',   '2025-01-15', 25.00, 10, 10, 0,   0.00),
        (2, 'John Carter',   '2025-03-10', 25.00,  8,  6, 2,  70.00),
        (3, 'Aisha Bello',   '2024-11-05', 30.00, 12,  9, 1, 100.00),
