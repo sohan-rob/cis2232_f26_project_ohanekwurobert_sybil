@@ -3,9 +3,7 @@ package ca.hccis.squash.controllers;
 import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalBO;
 import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalValidationBO;
 import ca.hccis.squash.entity.SkillsAssessmentSquashTechnicalDto;
-import ca.hccis.squash.jpa.entity.CodeValue;
 import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
-import ca.hccis.squash.repositories.CodeValueRepository;
 import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,12 +38,12 @@ import java.util.Optional;
 public class SkillsAssessmentSquashTechnicalController {
 
     private final SkillsAssessmentSquashTechnicalRepository _sastr;
-    private final CodeValueRepository _cvr;
+
 
     @Autowired
-    public SkillsAssessmentSquashTechnicalController(SkillsAssessmentSquashTechnicalRepository sastr, CodeValueRepository cvr) {
+    public SkillsAssessmentSquashTechnicalController(SkillsAssessmentSquashTechnicalRepository sastr) {
         _sastr = sastr;
-        _cvr = cvr;
+
     }
 
     @Autowired
@@ -54,18 +52,18 @@ public class SkillsAssessmentSquashTechnicalController {
 
     @RequestMapping("")
     public String home(Model model, HttpSession session) {
-
-        //Example for dynamic list using CodeValue
-        //Work with the CodeValueRepository
-        Iterable<CodeValue> codeValues = _cvr.findAll();
-        ArrayList<CodeValue> skillTypes = new ArrayList<>();
-        for (CodeValue codeValue : codeValues) {
-            final int CODE_TYPE_ID_SKILL_TYPES = 2;
-            if (codeValue.getId().getCodeTypeId() == CODE_TYPE_ID_SKILL_TYPES) {
-                skillTypes.add(codeValue);
-            }
-        }
-        session.setAttribute("skillTypes", skillTypes);
+//
+//        //Example for dynamic list using CodeValue
+//        //Work with the CodeValueRepository
+//        Iterable<CodeValue> codeValues = _cvr.findAll();
+//        ArrayList<CodeValue> skillTypes = new ArrayList<>();
+//        for (CodeValue codeValue : codeValues) {
+//            final int CODE_TYPE_ID_SKILL_TYPES = 2;
+//            if (codeValue.getId().getCodeTypeId() == CODE_TYPE_ID_SKILL_TYPES) {
+//                skillTypes.add(codeValue);
+//            }
+//        }
+//        session.setAttribute("skillTypes", skillTypes);
 
 
         Iterable<SkillsAssessmentSquashTechnical> assessments = _sastr.findAll();

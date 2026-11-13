@@ -2,7 +2,6 @@ package ca.hccis.squash.controllers;
 
 import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
 import org.springframework.ui.Model;
-import ca.hccis.squash.repositories.CodeValueRepository;
 import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.squash.util.CisUtility;
 
@@ -23,13 +22,13 @@ import java.util.ArrayList;
 @Controller
 public class BaseController {
 
-    private final CodeValueRepository _cvr;
+
     private final SkillsAssessmentSquashTechnicalRepository _sastr;
 
     @Autowired
-    public BaseController(SkillsAssessmentSquashTechnicalRepository sastr, CodeValueRepository cvr) {
+    public BaseController(SkillsAssessmentSquashTechnicalRepository sastr) {
         _sastr = sastr;
-        _cvr = cvr;
+
     }
 
     /**
