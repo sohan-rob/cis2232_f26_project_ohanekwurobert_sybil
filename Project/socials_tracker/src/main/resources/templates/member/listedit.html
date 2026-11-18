@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<!--Thanks to Ferhad, Francisco, and Carter from grad 2022 for the styling on this page.-->
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle" th:text="${session.title}">Member List for Edit</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container my-4">
+    <h2 class="mb-3 text-center title">Club Member List for Edit</h2>
+    <h2 class="mb-3 text-center error" th:if="${not #strings.isEmpty(messageError)}" th:text="${messageError}">Message
+        from controller</h2>
+    <h2 class="mb-3 text-center success" th:if="${not #strings.isEmpty(messageSuccess)}" th:text="${messageSuccess}">
+        Message success from controller</h2>
+
+    <div class="table-responsive">
+        <form action="#" th:action="@{/member/list/edit/submit}" th:object="${form}"
+              method="post">
+            <fieldset>
+                <input type="submit" id="submitButton" class="btn btn-primary mb-3" th:value="Save">
+                <input type="reset" id="resetButton" class="btn btn-secondary mb-3" name="reset" th:value="Reset"/>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark text-center">
+                    <tr>
+                        <th>ID</th>
+                        <th>Member Name</th>
+                        <th>Join Date</th>
+                        <th>Monthly Dues Rate</th>
+                        <th>Months Active</th>
+                        <th>Months Paid</th>
+                        <th>Missed Meetings</th>
+                        <th>Actual Balance</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="current, itemStat : ${form.members}">
+                        <td><input type="text" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].id}" readonly/></td>
+                        <td><input type="text" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].memberName}"/></td>
+                        <td><input type="text" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].joinDate}"/></td>
+                        <td><input type="number" step="0.01" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].monthlyDuesRate}"/></td>
+                        <td><input type="number" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].monthsActive}"/></td>
+                        <td><input type="number" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].monthsPaid}"/></td>
+                        <td><input type="number" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].missedMeetings}"/></td>
+                        <td><input type="number" step="0.01" class="form-control form-control-sm" th:field="*{members[__${itemStat.index}__].actualBalance}"/></td>
+                    </tr>
+
+                    <!-- Message when no data -->
+                    <tr th:if="${#lists.isEmpty(form.members)}">
+                        <td colspan="8" class="text-center text-muted py-4">
+                            No members found.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </fieldset>
+        </form>
+    </div>
+
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

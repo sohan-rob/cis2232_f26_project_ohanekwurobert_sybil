@@ -43,7 +43,7 @@ public class MemberController {
     public String home(Model model, HttpSession session) {
         Iterable<Member> members = memberRepository.findAll();
         model.addAttribute("members", members);
-        model.addAttribute("member", new Member());
+        model.addAttribute("memberSearch", new Member()); // Fixed: matches th:object="${memberSearch}"
         return "member/list";
     }
 
@@ -65,7 +65,7 @@ public class MemberController {
         }
         Iterable<Member> members = memberRepository.findAll();
         model.addAttribute("members", members);
-        model.addAttribute("member", new Member());
+        model.addAttribute("memberSearch", new Member()); // Fixed: matches th:object="${memberSearch}"
         return "member/list";
     }
 
@@ -103,7 +103,7 @@ public class MemberController {
         model.addAttribute("messageError", "Could not load the member");
         Iterable<Member> members = memberRepository.findAll();
         model.addAttribute("members", members);
-        model.addAttribute("member", new Member());
+        model.addAttribute("memberSearch", new Member()); // Fixed: matches th:object="${memberSearch}"
         return "member/list";
     }
 
@@ -143,10 +143,11 @@ public class MemberController {
      * @since 20261023
      */
     @RequestMapping("/search")
-    public String search(Model model, @ModelAttribute("member") Member member) {
+    public String search(Model model, @ModelAttribute("memberSearch") Member member) {
         List<Member> matchingMembers = memberRepository.findByMemberNameContaining(member.getMemberName());
 
         model.addAttribute("members", matchingMembers);
+        model.addAttribute("memberSearch", member); // Fixed: ensures form retains search value
         logger.debug("Searched for member name: {}", member.getMemberName());
         return "member/list";
     }
