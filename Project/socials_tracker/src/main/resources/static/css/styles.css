@@ -37,7 +37,9 @@ body {
 }
 
 th,tr,td{
-    text-align:left;
+    text-align:center!important;
+    border: 1px solid #ccc;
+
 }
 td{
     padding:0!important
@@ -263,7 +265,8 @@ body,p,strong,th{
     background-color:#ccc !important;
     border:8px #ccc solid !important;
     border-radius:12px !important;
-    white-space:nowrap !important
+    white-space:nowrap !important;
+    color: #d10011;
 }
 /*prevent text from disappearing*/
 @media screen and (min-width: 1024px){

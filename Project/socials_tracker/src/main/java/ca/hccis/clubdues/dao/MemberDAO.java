@@ -61,7 +61,7 @@ public class MemberDAO {
             }
 
             stmt = conn.createStatement();
-            String sqlStatement = "SELECT * FROM Member;";
+            String sqlStatement = "SELECT * FROM clubmemberdues;";
             rs = stmt.executeQuery(sqlStatement);
 
             members = loadList(rs);
