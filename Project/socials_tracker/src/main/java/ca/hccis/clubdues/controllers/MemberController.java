@@ -81,6 +81,7 @@ public class MemberController {
     public String add(Model model, HttpSession session) {
         Member member = new Member();
         model.addAttribute("member", member);
+        model.addAttribute("memberSearch", new Member());
         return "member/add";
     }
 
@@ -126,6 +127,7 @@ public class MemberController {
                 logger.error("{}-{}-{}", error.getObjectName(), error.toString(), error.getDefaultMessage());
             }
             model.addAttribute("member", member);
+            model.addAttribute("memberSearch", new Member());
             return "member/add";
         }
 
