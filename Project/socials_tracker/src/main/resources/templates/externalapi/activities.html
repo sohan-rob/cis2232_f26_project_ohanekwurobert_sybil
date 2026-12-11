@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head}">
+    <title id="pageTitle">Social Club Activities</title>
+</head>
+<body>
+<style>
+    input:not(.hidden) {
+        display: inline-block;
+        float: right;
+    }
+
+    .cd {
+        color: #F00 !important;
+        font-weight: bold;
+        margin-bottom: -48px;
+    }
+
+    label {
+        margin-right: 8px;
+    }
+</style>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<div class="container has-text-centered">
+    <h2 class="title is-2">Social Club Activities</h2>
+    <p>Activities we carry out in our club:</p>
+
+    <ul style="display:inline-block;text-align:left;margin-bottom:20px">
+        <li>Monthly Social Mixers &amp; Game Nights</li>
+        <li>Community Volunteering &amp; Charity Drives</li>
+        <li>Group Workshops &amp; Guest Speaker Sessions</li>
+        <li>Outdoor Meetups &amp; Weekend Trips</li>
+    </ul>
+    <br/>
+
+    <form th:action="@{/activities/suggest}" method="post" th:object="${externalApiEntity}" class="wbb"
+          style="display:inline-block;text-align:left!important">
+        <label for="input">Activity Type</label>
+        <input id="input" type="text" th:field="*{input}" placeholder="e.g. social, recreational, charity"/>
+        <br/>
+        <button type="submit" style="display:block;margin-top:24px!important" class="centered">Suggest Activity</button>
+        <p th:text="${externalApiEntity.output}"></p>
+    </form>
+    <br/>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

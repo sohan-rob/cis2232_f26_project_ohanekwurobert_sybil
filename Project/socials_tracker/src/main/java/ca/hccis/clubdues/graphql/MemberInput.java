@@ -3,52 +3,108 @@ package ca.hccis.clubdues.graphql;
 import ca.hccis.clubdues.jpa.entity.Member;
 
 /**
- * Input DTO for GraphQL Member mutations.
+ * Input class used to receive club member information
+ * through GraphQL queries and mutations.
  *
  * @author Sybil
- * @since 20261023
  */
 public class MemberInput {
 
-    private String memberName;
-    private String joinDate;
-    private Double monthlyDuesRate;
-    private Integer monthsActive;
-    private Integer monthsPaid;
-    private Integer missedMeetings;
+    public String memberName;
+    public String joinDate;
+    public Double monthlyDuesRate;
+    public Integer monthsActive;
+    public Integer monthsPaid;
+    public Integer missedMeetings;
+    public Double actualBalance;
 
     /**
-     * Converts this input DTO into the JPA Member entity.
+     * Converts this input object into a Member JPA entity.
      *
-     * @return JPA Member entity
+     * @return Member entity populated with the input values
      */
     public Member toEntity() {
-        Member member = new Member();
-        member.setMemberName(this.memberName);
-        member.setJoinDate(this.joinDate);
-        member.setMonthlyDuesRate(this.monthlyDuesRate);
-        member.setMonthsActive(this.monthsActive);
-        member.setMonthsPaid(this.monthsPaid);
-        member.setMissedMeetings(this.missedMeetings);
-        return member;
+        Member e = new Member();
+
+        if (this.memberName != null) {
+            e.setMemberName(this.memberName);
+        }
+        if (this.joinDate != null) {
+            e.setJoinDate(this.joinDate);
+        }
+        if (this.monthlyDuesRate != null) {
+            e.setMonthlyDuesRate(this.monthlyDuesRate);
+        }
+        if (this.monthsActive != null) {
+            e.setMonthsActive(this.monthsActive);
+        }
+        if (this.monthsPaid != null) {
+            e.setMonthsPaid(this.monthsPaid);
+        }
+        if (this.missedMeetings != null) {
+            e.setMissedMeetings(this.missedMeetings);
+        }
+        if (this.actualBalance != null) {
+            e.setActualBalance(this.actualBalance);
+        }
+
+        // actualBalance can also be computed via MemberBO.calculateBalance(e) before save
+        return e;
     }
 
-    // Getters and Setters
-    public String getMemberName() { return memberName; }
-    public void setMemberName(String memberName) { this.memberName = memberName; }
+    public String getMemberName() {
+        return memberName;
+    }
 
-    public String getJoinDate() { return joinDate; }
-    public void setJoinDate(String joinDate) { this.joinDate = joinDate; }
+    public void setMemberName(String memberName) {
+        this.memberName = memberName;
+    }
 
-    public Double getMonthlyDuesRate() { return monthlyDuesRate; }
-    public void setMonthlyDuesRate(Double monthlyDuesRate) { this.monthlyDuesRate = monthlyDuesRate; }
+    public String getJoinDate() {
+        return joinDate;
+    }
 
-    public Integer getMonthsActive() { return monthsActive; }
-    public void setMonthsActive(Integer monthsActive) { this.monthsActive = monthsActive; }
+    public void setJoinDate(String joinDate) {
+        this.joinDate = joinDate;
+    }
 
-    public Integer getMonthsPaid() { return monthsPaid; }
-    public void setMonthsPaid(Integer monthsPaid) { this.monthsPaid = monthsPaid; }
+    public Double getMonthlyDuesRate() {
+        return monthlyDuesRate;
+    }
 
-    public Integer getMissedMeetings() { return missedMeetings; }
-    public void setMissedMeetings(Integer missedMeetings) { this.missedMeetings = missedMeetings; }
+    public void setMonthlyDuesRate(Double monthlyDuesRate) {
+        this.monthlyDuesRate = monthlyDuesRate;
+    }
+
+    public Integer getMonthsActive() {
+        return monthsActive;
+    }
+
+    public void setMonthsActive(Integer monthsActive) {
+        this.monthsActive = monthsActive;
+    }
+
+    public Integer getMonthsPaid() {
+        return monthsPaid;
+    }
+
+    public void setMonthsPaid(Integer monthsPaid) {
+        this.monthsPaid = monthsPaid;
+    }
+
+    public Integer getMissedMeetings() {
+        return missedMeetings;
+    }
+
+    public void setMissedMeetings(Integer missedMeetings) {
+        this.missedMeetings = missedMeetings;
+    }
+
+    public Double getActualBalance() {
+        return actualBalance;
+    }
+
+    public void setActualBalance(Double actualBalance) {
+        this.actualBalance = actualBalance;
+    }
 }

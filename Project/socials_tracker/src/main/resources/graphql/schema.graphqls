@@ -1,0 +1,31 @@
+type Member {
+  id: Int
+  memberName: String
+  joinDate: String
+  monthlyDuesRate: Float
+  monthsActive: Int
+  monthsPaid: Int
+  missedMeetings: Int
+  actualBalance: Float
+}
+
+input MemberInput {
+  memberName: String!
+  joinDate: String!
+  monthlyDuesRate: Float!
+  monthsActive: Int!
+  monthsPaid: Int!
+  missedMeetings: Int!
+}
+
+type Query {
+  members: [Member!]!
+  memberById(id: Int!): Member
+  findByName(name: String!): [Member!]!
+}
+
+type Mutation {
+  createMember(input: MemberInput!): Member!
+  updateMember(id: Int!, input: MemberInput!): Member!
+  deleteMember(id: Int!): Boolean!
+}

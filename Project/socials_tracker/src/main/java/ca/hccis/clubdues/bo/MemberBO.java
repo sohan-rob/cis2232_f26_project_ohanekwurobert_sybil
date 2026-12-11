@@ -1,6 +1,7 @@
 package ca.hccis.clubdues.bo;
 
 import ca.hccis.clubdues.dao.MemberDAO;
+import ca.hccis.clubdues.entity.ExternalApiEntity;
 import ca.hccis.clubdues.entity.ReportInput;
 import ca.hccis.clubdues.jpa.entity.Member;
 import org.slf4j.Logger;
@@ -71,5 +72,57 @@ public class MemberBO {
         }
         member.setActualBalance(0.0);
         return 0.0;
+    }
+
+    /**
+     * Calls the external API using the user's input from ExternalApiEntity
+     * and sets the formatted result in output.
+     *
+     * @param search ExternalApiEntity holding input and output
+     */
+    public static void search(ca.hccis.clubdues.entity.ExternalApiEntity search) {
+        if (search == null) {
+            return;
+        }
+        String type = search.getInput() != null ? search.getInput().trim().toLowerCase() : "";
+        if (type.isEmpty()) {
+            search.setOutput("Please enter an activity type (e.g., social, recreational, education, charity).");
+            return;
+        }
+
+        try {
+            String encoded = java.net.URLEncoder.encode(type, java.nio.charset.StandardCharsets.UTF_8);
+            String url = "https://bored-api.appbrewery.com/filter?type=" + encoded;
+            String response = ca.hccis.clubdues.util.CisUtilityNetwork.connectToApi(url);
+
+            org.json.JSONArray results = new org.json.JSONArray(response);
+            if (results.length() > 0) {
+                org.json.JSONObject first = results.getJSONObject(0);
+                String activity = first.optString("activity", "Club Meetup");
+                int participants = first.optInt("participants", 1);
+                search.setOutput("Suggested Club Activity: " + activity + " (Participants: " + participants + ")");
+            } else {
+                search.setOutput("No activities found for type: " + type);
+            }
+        } catch (Exception e) {
+            logger.error("Error in MemberBO.search", e);
+            search.setOutput("Could not fetch activity suggestion.");
+        }
+    }
+
+    /**
+     * Prints the external API search input and output to the console.
+     *
+     * @param search ExternalApiEntity holding input and output
+     */
+    public static void printToConsole(ca.hccis.clubdues.entity.ExternalApiEntity search) {
+        if (search == null) {
+            System.out.println("ExternalApiEntity is null.");
+            return;
+        }
+        System.out.println("=== External API Search ===");
+        System.out.println("Input:  " + search.getInput());
+        System.out.println("Output: " + search.getOutput());
+        System.out.println("===========================");
     }
 }
