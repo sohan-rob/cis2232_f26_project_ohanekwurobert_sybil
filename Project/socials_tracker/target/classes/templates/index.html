@@ -1,73 +1,71 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-<head th:include="fragments/head :: headerFragment">
-    <title id="pageTitle">Social Tracker App</title>
-    <!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
+<head th:replace="~{fragments/head :: head}">
+    <title id="pageTitle">Friends Book &amp; Social Club Dues Tracker</title>
 </head>
 <body>
-<nav th:replace="fragments/navHeader :: navbar"></nav>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 
-<!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
-<div style="width:600px; height:350px;">
-    <canvas id="assessmentChart"></canvas>
-</div>
+<main class="page-wrapper">
+    <div class="club-container">
+        <section class="hero-banner">
+            <span class="hero-badge"><i class="fas fa-bookmark mr-1"></i> Club Treasury &amp; Reading Portal</span>
+            <h1>Friends Book &amp; Social Club Dues Tracker</h1>
+            <p>
+                Manage club member profiles, track monthly meeting attendance, automatically calculate
+                outstanding dues and missed-meeting fees, and discover next month's book club reads.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+                <a th:href="@{/member}" class="btn-gold">
+                    <i class="fas fa-users"></i> View Member Roster
+                </a>
+                <a th:href="@{/report/outstandingBalances}" class="btn-outline-burgundy"
+                   style="border-color:#ffffff !important; color:#ffffff !important;">
+                    <i class="fas fa-chart-column"></i> Run Balances Report
+                </a>
+            </div>
+        </section>
 
-<script th:inline="javascript">
-    const assessmentData = [[${assessments}]]; //Note possible syntax warning issue but functions correctly.
-    console.log('Assessment Data:', assessmentData);
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon"><i class="fas fa-address-book"></i></div>
+                    <h3>Member Directory</h3>
+                    <p>Add, edit, search, and manage member profiles, enrollment months, and payment history.</p>
+                </div>
+                <a th:href="@{/member}" class="btn-burgundy">Manage Members <i class="fas fa-arrow-right"></i></a>
+            </div>
 
-    const athleteNames = assessmentData.map(item => item.athleteName);
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Outstanding Balances</h3>
+                    <p>Filter members by minimum balance owing, inspect the visual chart, and export timestamped reports.</p>
+                </div>
+                <a th:href="@{/report/outstandingBalances}" class="btn-burgundy">Open Report <i class="fas fa-arrow-right"></i></a>
+            </div>
 
-    //const forehandDrives = [1,2,3];
-    const forehandDrives = assessmentData.map(item => item.forehandDrives);
-    const technicalScores = assessmentData.map(item => item.technicalScore);
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Book Club Picks (API)</h3>
+                    <p>Search Open Library by topic, genre, or author to generate curated reading picks for upcoming meetings.</p>
+                </div>
+                <a th:href="@{/activities}" class="btn-burgundy">Explore Books <i class="fas fa-arrow-right"></i></a>
+            </div>
 
-    const ctx = document.getElementById('assessmentChart');
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon"><i class="fas fa-code"></i></div>
+                    <h3>REST &amp; GraphQL API</h3>
+                    <p>Access interactive Swagger API documentation or test GraphQL member queries and mutations.</p>
+                </div>
+                <a th:href="@{/swagger-ui/index.html}" class="btn-outline-burgundy">Open Swagger UI <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+    </div>
+</main>
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: athleteNames,
-            datasets: [{
-                label: 'FH Drives',
-                data: forehandDrives,
-                borderWidth: 1,
-                // --- ADD TRENDLINE CONFIG HERE ---
-                trendlineLinear: {
-                    style: 'rgba(255, 99, 132, .8)',
-                    lineStyle: 'solid', // "solid", "dashed"
-                    width: 3
-                }
-            },
-                {
-                    label: 'Technical Score',
-                    data: technicalScores,
-                    borderWidth: 1,
-                    // --- ADD TRENDLINE CONFIG HERE ---
-                    trendlineLinear: {
-                        style: 'rgba(255, 99, 132, .8)',
-                        lineStyle: 'solid', // "solid", "dashed"
-                        width: 3
-                    }
-                }
-
-
-            ]
-        },
-        options: {
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    })
-    ;
-</script>
-
-
-<footer th:replace="fragments/footer :: footer"></footer>
-
-
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

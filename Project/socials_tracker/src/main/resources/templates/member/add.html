@@ -1,80 +1,89 @@
 <!DOCTYPE html>
-
-<!--Thanks to Ferhad, Francisco, and Carter from grad 2022 for the styling on this page.-->
-
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head :: head}">
-    <title id="pageTitle" th:text="${session.title}">Member Form</title>
+    <title id="pageTitle">Club Member Form</title>
 </head>
 <body>
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
-<div class="container my-4">
-    <h2 class="mb-3 text-center title"
-        th:text="${member.id != null and member.id != 0} ? 'Edit Club Member' : 'Add Club Member'">
-        Club Member Form
-    </h2>
 
-    <form th:object="${member}" th:action="@{/member/submit}" method="post" class="mx-auto" style="max-width: 600px;">
-        <!-- Keep ID when editing an existing member -->
-        <input type="hidden" th:field="*{id}"/>
+<main class="page-wrapper">
+    <div class="club-container">
+        <div class="club-form-card">
+            <h2 class="title is-3" style="margin-bottom:0.35rem;"
+                th:text="${member.id != null and member.id != 0} ? 'Edit Club Member' : 'Add New Club Member'">
+                Club Member Form
+            </h2>
+            <p style="color:var(--ink-muted) !important; font-size:0.9rem; margin-bottom:1.5rem;">
+                Balance is automatically calculated: (Months Active &minus; Months Paid) &times; Rate + ($10 &times; Missed Meetings).
+            </p>
 
-        <!-- Global or field validation errors -->
-        <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}">
-            <ul class="mb-0">
-                <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
-            </ul>
+            <form th:object="${member}" th:action="@{/member/submit}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="alert-banner-error" th:if="${#fields.hasAnyErrors()}">
+                    <ul style="margin:0; padding-left:1.2rem;">
+                        <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+                    </ul>
+                </div>
+
+                <div class="columns is-multiline">
+                    <div class="column is-7">
+                        <label for="memberName" class="club-label">Member Full Name</label>
+                        <input type="text" id="memberName" th:field="*{memberName}" class="club-input"
+                               placeholder="e.g. Maria Smith" required="required"/>
+                        <div class="help is-danger" th:if="${#fields.hasErrors('memberName')}" th:errors="*{memberName}"></div>
+                    </div>
+
+                    <div class="column is-5">
+                        <label for="joinDate" class="club-label">Join Date</label>
+                        <input type="date" id="joinDate" th:field="*{joinDate}" class="club-input" required="required"/>
+                        <div class="help is-danger" th:if="${#fields.hasErrors('joinDate')}" th:errors="*{joinDate}"></div>
+                    </div>
+
+                    <div class="column is-6">
+                        <label for="monthlyDuesRate" class="club-label">Monthly Dues Rate ($)</label>
+                        <input type="number" step="0.01" id="monthlyDuesRate" th:field="*{monthlyDuesRate}" class="club-input"/>
+                        <div class="help is-danger" th:if="${#fields.hasErrors('monthlyDuesRate')}" th:errors="*{monthlyDuesRate}"></div>
+                    </div>
+
+                    <div class="column is-6">
+                        <label for="missedMeetings" class="club-label">Missed Meetings ($10 fee each)</label>
+                        <input type="number" id="missedMeetings" th:field="*{missedMeetings}" class="club-input"/>
+                        <div class="help is-danger" th:if="${#fields.hasErrors('missedMeetings')}" th:errors="*{missedMeetings}"></div>
+                    </div>
+
+                    <div class="column is-6">
+                        <label for="monthsActive" class="club-label">Months Active</label>
+                        <input type="number" id="monthsActive" th:field="*{monthsActive}" class="club-input"/>
+                        <div class="help is-danger" th:if="${#fields.hasErrors('monthsActive')}" th:errors="*{monthsActive}"></div>
+                    </div>
+
+                    <div class="column is-6">
+                        <label for="monthsPaid" class="club-label">Months Paid</label>
+                        <input type="number" id="monthsPaid" th:field="*{monthsPaid}" class="club-input"/>
+                        <div class="help is-danger" th:if="${#fields.hasErrors('monthsPaid')}" th:errors="*{monthsPaid}"></div>
+                    </div>
+
+                    <div class="column is-12" th:if="${member.id != null and member.id != 0}">
+                        <label for="actualBalance" class="club-label">Current Calculated Balance ($)</label>
+                        <input type="number" step="0.01" id="actualBalance" th:field="*{actualBalance}" class="club-input" readonly="readonly"
+                               style="background-color:var(--parchment-bg); font-weight:700;"/>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-soft);">
+                    <a th:href="@{/member}" class="btn-outline-burgundy">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn-burgundy">
+                        <i class="fas fa-save"></i> Save Member
+                    </button>
+                </div>
+            </form>
         </div>
+    </div>
+</main>
 
-        <div class="mb-3">
-            <label for="memberName" class="form-label">Member Name</label>
-            <input type="text" id="memberName" th:field="*{memberName}" class="form-control" required="required"/>
-            <div class="text-danger small" th:if="${#fields.hasErrors('memberName')}" th:errors="*{memberName}"></div>
-        </div>
-
-        <div class="mb-3">
-            <label for="joinDate" class="form-label">Join Date</label>
-            <input type="date" id="joinDate" th:field="*{joinDate}" class="form-control"/>
-            <div class="text-danger small" th:if="${#fields.hasErrors('joinDate')}" th:errors="*{joinDate}"></div>
-        </div>
-
-        <div class="mb-3">
-            <label for="monthlyDuesRate" class="form-label">Monthly Dues Rate</label>
-            <input type="number" step="0.01" id="monthlyDuesRate" th:field="*{monthlyDuesRate}" class="form-control"/>
-            <div class="text-danger small" th:if="${#fields.hasErrors('monthlyDuesRate')}" th:errors="*{monthlyDuesRate}"></div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <label for="monthsActive" class="form-label">Months Active</label>
-                <input type="number" id="monthsActive" th:field="*{monthsActive}" class="form-control"/>
-                <div class="text-danger small" th:if="${#fields.hasErrors('monthsActive')}" th:errors="*{monthsActive}"></div>
-            </div>
-
-            <div class="col-md-4 mb-3">
-                <label for="monthsPaid" class="form-label">Months Paid</label>
-                <input type="number" id="monthsPaid" th:field="*{monthsPaid}" class="form-control"/>
-                <div class="text-danger small" th:if="${#fields.hasErrors('monthsPaid')}" th:errors="*{monthsPaid}"></div>
-            </div>
-
-            <div class="col-md-4 mb-3">
-                <label for="missedMeetings" class="form-label">Missed Meetings</label>
-                <input type="number" id="missedMeetings" th:field="*{missedMeetings}" class="form-control"/>
-                <div class="text-danger small" th:if="${#fields.hasErrors('missedMeetings')}" th:errors="*{missedMeetings}"></div>
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="actualBalance" class="form-label">Actual Balance</label>
-            <input type="number" step="0.01" id="actualBalance" th:field="*{actualBalance}" class="form-control"/>
-            <div class="text-danger small" th:if="${#fields.hasErrors('actualBalance')}" th:errors="*{actualBalance}"></div>
-        </div>
-
-        <div class="d-flex justify-content-between mt-4">
-            <a th:href="@{/member}" class="btn btn-secondary">Cancel</a>
-            <button type="submit" class="btn btn-success">Save Member</button>
-        </div>
-    </form>
-</div>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

@@ -1,339 +1,520 @@
-html{
-    overflow: auto !important;
-    min-width:246px;
-
-}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-    /*Variable for team color*/
-    /*light ac3e37 main 770711 dark 470000*/
-    --main-color-light: #800020 ;
-    --main-color-primary: #800020 ;
-    --main-color-dark: #000000;
-    --main-color-text: #ffffff;
-    --main-color-bright:#F3E6DF;
-
+    --burgundy: #800020;
+    --burgundy-dark: #590016;
+    --burgundy-light: #a31d3d;
+    --burgundy-tint: rgba(128, 0, 32, 0.08);
+    --gold-accent: #c59b27;
+    --parchment-bg: #faf7f2;
+    --card-bg: #ffffff;
+    --ink-dark: #1f1a1d;
+    --ink-muted: #665c61;
+    --border-soft: #e6dfd9;
+    --shadow-sm: 0 2px 8px rgba(31, 26, 29, 0.05);
+    --shadow-md: 0 10px 30px rgba(128, 0, 32, 0.08);
+    --radius-lg: 16px;
+    --radius-md: 10px;
 }
 
-/*input:not(.hidden){
-    display:inline-block;
-    float:right
-}*/
-.cd{
-    color:#800020!important;
-/*    font-weight:bold;*/
-/*    margin-bottom:-48px*/
-}
-label{
-    margin-right:8px
+html {
+    overflow-x: hidden;
+    min-width: 280px;
 }
 
-/*Make body height 100% so that footer stays at the bottom and position relative to the footer*/
 body {
-    position: relative;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
-    background: var(--main-color-light);
+    margin: 0;
+    background-color: var(--parchment-bg) !important;
+    color: var(--ink-dark) !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    line-height: 1.6;
 }
 
-th,tr,td{
-    text-align:center!important;
-    border: 1px solid #ccc;
-
-}
-td{
-    padding:0!important
-}
-tr th{
-    line-height:1;
-    padding-bottom:8px
-}
-tr:nth-child(even){
-    background-color: #FFF
-}
-.a{
-    padding:0 32px 0 0
-}
-h2{
-    /*    margin-bottom:-10px!important*/
-}
-table{
-    padding:0!important;
-    display:inline-block!important
+main.page-wrapper {
+    flex: 1;
+    padding: 2.25rem 1.25rem 3.5rem;
 }
 
-.logo{
-    height: 40px
-}
-.no-link {
-    color: inherit
-}
-
-.no-link:hover {
-    text-decoration: none;
-    color: inherit
+h1, h2, h3, .brand-title, .serif-heading {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: var(--burgundy-dark) !important;
+    letter-spacing: -0.01em;
 }
 
-.table-title {
+/* ================= NAVBAR ================= */
+.club-navbar {
+    background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%) !important;
+    box-shadow: 0 4px 16px rgba(89, 0, 22, 0.22);
+    padding: 0.65rem 1.75rem !important;
+    border-bottom: 3px solid var(--gold-accent);
+}
+
+.club-brand {
     display: flex;
-    justify-content: space-between
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none !important;
 }
 
-/*TODO:merge this with centered instead.*/
-.table-container {
-    margin: 0 auto
+.club-brand img.logo {
+    height: 42px;
+    width: 42px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: #fff;
 }
 
-.field-id {
-    width: 20px;
-    display: none
-}
-
-.flex-sp-btw {
+.club-brand-text {
     display: flex;
-    /*TODO: find way to tell NetBeans to ignore this.*/
-    justify-content: space-evenly;
+    flex-direction: column;
 }
 
-.nav-flex {
-    display: flex;
-    justify-content: space-between
+.club-brand-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    line-height: 1.15;
 }
 
-.links > a {
-    margin-right: 24px
+.club-brand-sub {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #f3d999 !important;
+    font-weight: 600;
 }
 
-.nav {
-    margin-bottom: 50px;
-    background: var(--main-color-dark)
+.club-navbar .navbar-link,
+.club-navbar .navbar-item.top-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.ftr {
-    margin-top: 50px;
-    padding: 20px;
-    background: var(--main-color-dark);
-    color: var(--main-color-text);
-    bottom: 0;
-    /*    position:absolute;*/
-    width:100%
+.club-navbar .navbar-link:hover,
+.club-navbar .navbar-item.top-link:hover {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    color: #fff8e7 !important;
 }
 
-.vert-align {
-    display: flex;
-    align-items: center
-}
-.centered{
-    margin: 0 auto
+.club-navbar .navbar-link:not(.is-arrowless)::after {
+    border-color: #f3d999 !important;
 }
 
-/*drop down link*/
-.ddl{
-    margin:0 8px 0 8px;
-    font-size:28px
+.club-navbar .navbar-dropdown {
+    background-color: #ffffff !important;
+    border-top: 3px solid var(--gold-accent) !important;
+    border-radius: 0 0 12px 12px !important;
+    box-shadow: var(--shadow-md) !important;
+    padding: 0.5rem !important;
 }
 
-/*.centered is a lie.*/
-.centered2{
-    text-align:center
+.club-navbar .navbar-dropdown .navbar-item {
+    color: var(--ink-dark) !important;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.55rem 1rem !important;
 }
 
-/*reason why this ain't up there is because i want him to see it
-TODO: change to html instead of using root.*/
-/*:root{
-    background-color:var(--main-color-light);
-}*/
-
-/*blue on blisque is ugly.*/
-.navbar-link:not(.is-arrowless)::after{
-    border-color:var(--main-color-primary) !important;
+.club-navbar .navbar-dropdown .navbar-item:hover {
+    background-color: var(--burgundy-tint) !important;
+    color: var(--burgundy) !important;
 }
 
-/*better constrast, otherwise you can't see anything on a bad monitor.'*/
-.navbar-link,.navbar-link:focus,.navbar-bgn{
-    color: var(--main-color-text) !important
+.navbar-burger {
+    color: #ffffff !important;
 }
 
-.title{
-    color: var(--main-color-bright) !important
+/* ================= CARDS & CONTAINERS ================= */
+.club-container {
+    max-width: 1180px;
+    margin: 0 auto;
 }
 
-.accent{
-    color: var(--main-color-bright) !important;
+.club-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    margin-bottom: 1.75rem;
 }
 
-.accent-background{
-    background-color: var(--main-color-dark) !important;
+.hero-banner {
+    background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 65%, var(--burgundy-light) 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 2.75rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
 }
 
-.error{
-    color: red !important
-}
-.success{
-    color: green !important
-}
-
-
-/*better constrast, otherwise you can't see anything on a bad monitor.'*/
-body,p,strong,th{
-    color: #F3E6DF !important
+.hero-banner h1 {
+    color: #ffffff !important;
+    font-size: 2.35rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
 }
 
-
-/*overriding the hover*/
-.navbar-link:hover{
-    /*    background-color: #fff !important*/
-    /*    background-color: var(--main-color-primary) !important;*/
-    color: var(--main-color-dark)!important;
+.hero-banner p {
+    color: #f7ece8 !important;
+    font-size: 1.05rem;
+    max-width: 680px;
+    margin-bottom: 1.5rem;
 }
 
-.navbar-link:active{
-    /*    background-color: #fff !important*/
-    /*    background-color: var(--main-color-primary) !important;*/
-    color: var(--main-color-dark)!important;
-}
-
-.navbar-item:hover{
-    /*    background-color: var(--main-color-primary) !important;*/
-}
-
-/*overriding the hover*/
-.navbar-item:visited{
-    color: var(--main-color-text) !important;
-    /*    background-color: var(--main-color-primary);*/
-}
-
-
-/*fixes weird issue with the index button.*/
-.navbar-bgn{
-    padding:1rem 1rem
-}
-
-.navbar-bgn:focus{
-    /*    background-color:var(--main-color-light);*/
-}
-
-.navbar-bgn:hover{
-    /*    background-color:var(--main-color-light);*/
-}
-
-/*this gives me a headache*/
-@media (max-width:1023px){
-    .navbar-bgn{
-        padding:1rem .75rem !important
-    }
-
-    /*instead of the hamburger button taking up all the space, just force it to
-    live with the object on the left.*/
-    .navbar-brand{
-        right:0;
-        position:absolute;
-        z-index:1
-    }
-
-    /*not perfect, but definitively better than before where the text would just
-    appear below it...*/
-    #navbarBasicExample{
-        width:100%;
-        position:absolute
-    }
-
-    /*align arrows with hamburger button.*/
-    .navbar-link:not(.is-arrowless)::after{
-        margin-right: 3.15px
-    }
-    /*window size compatibility*/
-    .ddl{
-        display:inline-block;
-        margin-top:16px !important
-    }
-    .nav{
-        margin-bottom:16px !important
-    }
-    .navbar-menu.is-active{
-        padding:0
-    }
-    .navbar-index{
-        padding-bottom:0.86rem;
-        padding-top:0.86rem;
-        margin-right:52px
-    }
-}
-/*white background box.*/
-.wbb, .ddl{
-    padding:0px 8px 0px 8px !important;
-    background-color:#ccc !important;
-    border:8px #ccc solid !important;
-    border-radius:12px !important;
-    white-space:nowrap !important;
-    color: #d10011;
-}
-/*prevent text from disappearing*/
-@media screen and (min-width: 1024px){
-    .navbar-dropdown .navbar-item{
-        white-space:unset!important;
-        /*        background-color: var(--main-color-primary) !important;*/
-    }
-
-    .navbar-dropdown a.navbar-item{
-        padding-right: 16px!important
-    }
-
-    .navbar-end{
-        padding-right: 5px!important
-    }
-}
-
-.container{
-    background: var(--main-color-light);
-
-}
-.container button {
-    margin-top: 30px;
-}
-/*
-Arrange invoice list tittle and add button
-#invoiceLitsTittle {
-    width: 80%;
-    margin: auto;
-    display: flex;
-    justify-content: space-around;
-}*/
-
-/*Adjust invoiceAdd fields witdh*/
-.field:not(:last-child) {
-    margin: 0 6rem 0.75rem 6rem;
-}
-/*
-#btnInvoiceAdd {
-    margin-left: 6rem;
-}*/
-
-/*Table styles */
-.tableStyles {
-    padding: 0;
-    background: #ccc;
+.hero-badge {
     display: inline-block;
-    border: 8px #ccc solid;
-    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(243, 217, 153, 0.5);
+    color: #f8e3a8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+}
+
+/* ================= FEATURE GRID (HOME) ================= */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.35rem;
+    margin-top: 1rem;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--burgundy-light);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
     border-radius: 12px;
-    white-space: nowrap;
+    background: var(--burgundy-tint);
+    color: var(--burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
 }
 
-.tableStyles tr:nth-child(odd) {
-    background-color: #fff;
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.45rem;
 }
 
-.tableStyles th, td {
-    padding-right: 45px;
+.feature-card p {
+    color: var(--ink-muted) !important;
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
 }
 
-.tableStyles th:first-child,
-.tableStyles td:first-child {
-    padding-left: 10px;
+/* ================= BUTTONS ================= */
+.btn-burgundy {
+    background-color: var(--burgundy) !important;
+    border: 1px solid var(--burgundy) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.6rem 1.3rem;
+    border-radius: var(--radius-md);
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.tableStyles th:last-child,
-.tableStyles td:last-child {
-    padding-right: 10px;
+.btn-burgundy:hover {
+    background-color: var(--burgundy-dark) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.btn-gold {
+    background-color: var(--gold-accent) !important;
+    border: 1px solid var(--gold-accent) !important;
+    color: #1f1a1d !important;
+    font-weight: 700;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius-md);
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.btn-gold:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.btn-outline-burgundy {
+    background-color: transparent !important;
+    border: 1.5px solid var(--burgundy) !important;
+    color: var(--burgundy) !important;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border-radius: var(--radius-md);
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-burgundy:hover {
+    background-color: var(--burgundy) !important;
+    color: #ffffff !important;
+}
+
+/* ================= FORMS & INPUTS ================= */
+.club-form-card {
+    max-width: 660px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2.25rem;
+}
+
+.club-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink-dark) !important;
+    margin-bottom: 0.35rem;
+}
+
+.club-input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid #d8cfc8;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    color: var(--ink-dark);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.club-input:focus {
+    outline: none;
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.14);
+}
+
+.search-bar-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.search-bar-box .club-input {
+    max-width: 320px;
+}
+
+/* ================= TABLES ================= */
+.club-table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background: #ffffff;
+}
+
+.club-table {
+    width: 100% !important;
+    display: table !important;
+    border-collapse: collapse;
+    margin: 0 !important;
+}
+
+.club-table thead th {
+    background-color: var(--burgundy-dark) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.95rem 0.85rem !important;
+    border: none !important;
+    text-align: center !important;
+}
+
+.club-table tbody td {
+    padding: 0.85rem 0.85rem !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    border-left: none !important;
+    border-right: none !important;
+    color: var(--ink-dark) !important;
+    vertical-align: middle !important;
+    text-align: center !important;
+    font-size: 0.93rem;
+}
+
+.club-table tbody tr:nth-child(even) {
+    background-color: #fcfaf7 !important;
+}
+
+.club-table tbody tr:hover {
+    background-color: var(--burgundy-tint) !important;
+}
+
+.badge-balance-due {
+    display: inline-block;
+    background: #fde8ec;
+    color: #9e0025;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+}
+
+.badge-balance-clear {
+    display: inline-block;
+    background: #e7f6ec;
+    color: #186a3b;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+}
+
+.action-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    color: var(--burgundy) !important;
+    background: #ffffff;
+    margin: 0 2px;
+    transition: all 0.15s ease;
+}
+
+.action-icon-btn:hover {
+    background: var(--burgundy);
+    color: #ffffff !important;
+    border-color: var(--burgundy);
+}
+
+.action-icon-btn.delete:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* ================= ALERTS & SUMMARY STATS ================= */
+.alert-banner-error {
+    background: #fde8ec;
+    border-left: 4px solid #b91c1c;
+    color: #7f1d1d !important;
+    padding: 0.9rem 1.15rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+}
+
+.alert-banner-success {
+    background: #e7f6ec;
+    border-left: 4px solid #15803d;
+    color: #14532d !important;
+    padding: 0.9rem 1.15rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.stat-box {
+    background: var(--parchment-bg);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--burgundy);
+    border-radius: 12px;
+    padding: 1.1rem 1.35rem;
+    text-align: left;
+}
+
+.stat-box .stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted) !important;
+    font-weight: 700;
+}
+
+.stat-box .stat-value {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--burgundy-dark) !important;
+}
+
+/* ================= OPEN LIBRARY RESULTS BOX ================= */
+.book-results-panel {
+    background: var(--parchment-bg);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--gold-accent);
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    margin-top: 1.5rem;
+    white-space: pre-line;
+    color: var(--ink-dark) !important;
+    font-size: 0.96rem;
+    line-height: 1.7;
+}
+
+/* ================= FOOTER ================= */
+.club-footer {
+    background: var(--burgundy-dark);
+    color: #f3e6df !important;
+    border-top: 3px solid var(--gold-accent);
+    padding: 1.35rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+.club-footer span {
+    color: #f3e6df !important;
 }

@@ -1,126 +1,123 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="fragments/head :: head">
+<head th:replace="~{fragments/head :: head}">
     <title id="pageTitle">Outstanding Balances Report</title>
 </head>
 <body>
-<style scoped="scoped">
-    input:not(.hidden) {
-        display: inline-block;
-        float: right;
-    }
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 
-    .cd {
-        color: #F00 !important;
-        font-weight: bold;
-        margin-bottom: -48px;
-    }
+<main class="page-wrapper">
+    <div class="club-container">
+        <div class="club-card">
+            <h2 class="title is-3" style="margin-bottom:0.3rem;">Outstanding Balances Report</h2>
+            <p style="color:var(--ink-muted) !important; font-size:0.93rem; margin-bottom:1.5rem;">
+                Filter members by minimum balance owing (enter 0 to display all members) and export a timestamped report to <code>c:\cis2232\</code>.
+            </p>
 
-    label {
-        margin-right: 8px;
-    }
-</style>
-<nav th:replace="fragments/navHeader :: navbar"></nav>
+            <form th:action="@{/report/outstandingBalances/submit}" th:object="${reportInput}" method="post" class="search-bar-box" style="justify-content:flex-start;">
+                <div>
+                    <label for="minimumBalance" class="club-label">Minimum Balance ($)</label>
+                    <input id="minimumBalance" type="number" step="0.01" th:field="*{minimumBalance}" required="required" class="club-input" placeholder="0.00"/>
+                </div>
+                <div style="padding-top:1.55rem;">
+                    <button type="submit" class="btn-burgundy"><i class="fas fa-play"></i> Generate Report</button>
+                </div>
+            </form>
 
-<div class="container has-text-centered">
-    <h2 class="title is-2">Outstanding Balances Report</h2>
+            <div class="alert-banner-error" th:if="${not #strings.isEmpty(message)}">
+                <i class="fas fa-info-circle mr-2"></i><span th:text="${message}"></span>
+            </div>
 
-    <!-- Report Input Form -->
-    <form th:action="@{/report/outstandingBalances/submit}" th:object="${reportInput}" method="post" class="wbb"
-          style="display:inline-block;text-align:left!important">
-        <label for="minimumBalance">Minimum Balance ($): </label><br/>
-        <input id="minimumBalance" type="number" step="0.01" th:field="*{minimumBalance}" required="required"/><br/>
+            <div th:if="${reportInput.members != null and not #lists.isEmpty(reportInput.members)}">
+                <!-- Summary Stat Cards -->
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-label">Matching Members</div>
+                        <div class="stat-value" th:text="${reportInput.memberCount}">0</div>
+                    </div>
+                    <div class="stat-box" style="border-left-color: var(--gold-accent);">
+                        <div class="stat-label">Total Amount Owed</div>
+                        <div class="stat-value" th:text="${#numbers.formatCurrency(reportInput.totalOwed)}">$0.00</div>
+                    </div>
+                </div>
 
-        <br/>
-        <button type="submit" style="display:block;margin-top:24px!important" class="centered">Submit</button>
-    </form>
+                <!-- Results Table -->
+                <div class="club-table-wrap">
+                    <table class="club-table">
+                        <thead>
+                        <tr>
+                            <th>Member Name</th>
+                            <th>Join Date</th>
+                            <th>Monthly Rate</th>
+                            <th>Active</th>
+                            <th>Paid</th>
+                            <th>Missed</th>
+                            <th>Actual Balance</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${reportInput.members}">
+                            <td style="font-weight:600;" th:text="${item.memberName}"></td>
+                            <td th:text="${item.joinDate}"></td>
+                            <td th:text="${#numbers.formatCurrency(item.monthlyDuesRate)}"></td>
+                            <td th:text="${item.monthsActive}"></td>
+                            <td th:text="${item.monthsPaid}"></td>
+                            <td th:text="${item.missedMeetings}"></td>
+                            <td>
+                                <span th:class="${item.actualBalance > 0} ? 'badge-balance-due' : 'badge-balance-clear'"
+                                      th:text="${#numbers.formatCurrency(item.actualBalance)}"></span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-    <!-- Error or Status Message -->
-    <p class="cd" th:if="${not #strings.isEmpty(message)}" th:text="${message}"></p>
-    <br/>
+                <!-- Bar Chart -->
+                <div style="margin-top:2.25rem; padding:1.5rem; background:var(--parchment-bg); border-radius:14px; border:1px solid var(--border-soft);">
+                    <canvas id="balanceChart" style="max-height:360px;"></canvas>
+                </div>
 
-    <!-- Results Table -->
-    <div th:if="${reportInput.members != null and not #lists.isEmpty(reportInput.members)}">
-        <table class="wbb centered" th:if="${not #lists.isEmpty(reportInput.members)}">
-            <thead>
-            <tr>
-                <th>Member Name</th>
-                <th>Join Date</th>
-                <th>Monthly Dues Rate</th>
-                <th>Months Active</th>
-                <th>Months Paid</th>
-                <th>Missed Meetings</th>
-                <th>Actual Balance</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="item : ${reportInput.members}">
-                <td th:text="${item.memberName}"></td>
-                <td th:text="${item.joinDate}"></td>
-                <td th:text="${#numbers.formatCurrency(item.monthlyDuesRate)}"></td>
-                <td th:text="${item.monthsActive}"></td>
-                <td th:text="${item.monthsPaid}"></td>
-                <td th:text="${item.missedMeetings}"></td>
-                <td th:text="${#numbers.formatCurrency(item.actualBalance)}"></td>
-            </tr>
-            </tbody>
-        </table>
+                <script th:inline="javascript">
+                    /*<![CDATA[*/
+                    const members = /*[[${reportInput.members}]]*/ [];
+                    const names = members.map(m => m.memberName);
+                    const balances = members.map(m => m.actualBalance);
 
-        <!-- Summary Section -->
-        <div style="margin-top: 24px; font-weight: bold;">
-            <p>Total Members Listed: <span th:text="${reportInput.memberCount}"></span></p>
-            <p>Total Amount Owed: <span th:text="${#numbers.formatCurrency(reportInput.totalOwed)}"></span></p>
-        </div>
-
-        <!-- Bar Chart Section -->
-        <div style="width: 80%; max-width: 800px; margin: 40px auto;">
-            <canvas id="balanceChart" style="background: aliceblue"></canvas>
-        </div>
-
-        <!-- Chart.js Integration -->
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script th:inline="javascript">
-            /*<![CDATA[*/
-            const members = /*[[${reportInput.members}]]*/ [];
-            const names = members.map(m => m.memberName);
-            const balances = members.map(m => m.actualBalance);
-
-            const ctx = document.getElementById('balanceChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: names,
-                    datasets: [{
-                        label: 'Actual Balance ($)',
-                        data: balances,
-                        backgroundColor: 'rgba(128, 0, 32, 0.75)', // Burgundy (#800020)
-                        borderColor: 'rgba(128, 0, 32, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        title: {
-                            display: true,
-                            text: 'Member Actual Balances'
+                    const ctx = document.getElementById('balanceChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: names,
+                            datasets: [{
+                                label: 'Actual Balance ($)',
+                                data: balances,
+                                backgroundColor: 'rgba(128, 0, 32, 0.82)',
+                                borderColor: '#590016',
+                                borderWidth: 1,
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Member Outstanding Balances ($)',
+                                    font: { size: 16 }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true }
+                            }
                         }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    }
-                }
-            });
-            /*]]>*/
-        </script>
+                    });
+                    /*]]>*/
+                </script>
+            </div>
+        </div>
     </div>
+</main>
 
-</div>
-
-<br></br>
-
-<footer th:replace="fragments/footer :: footer"></footer>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

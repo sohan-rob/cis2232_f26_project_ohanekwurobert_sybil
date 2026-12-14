@@ -1,50 +1,43 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:replace="~{fragments/head :: head}">
-    <title id="pageTitle">Social Club Activities</title>
+    <title id="pageTitle">Book Club Picks &amp; Activities</title>
 </head>
 <body>
-<style>
-    input:not(.hidden) {
-        display: inline-block;
-        float: right;
-    }
-
-    .cd {
-        color: #F00 !important;
-        font-weight: bold;
-        margin-bottom: -48px;
-    }
-
-    label {
-        margin-right: 8px;
-    }
-</style>
-
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 
-<div class="container has-text-centered">
-    <h2 class="title is-2">Social Club Activities</h2>
-    <p>Activities we carry out in our club:</p>
+<main class="page-wrapper">
+    <div class="club-container">
+        <div class="club-card" style="max-width:820px; margin:0 auto;">
+            <span class="hero-badge" style="background:var(--burgundy-tint); color:var(--burgundy); border-color:var(--burgundy-light);">
+                <i class="fas fa-book-open mr-1"></i> Open Library External API
+            </span>
+            <h2 class="title is-3" style="margin-bottom:0.35rem;">Club Activities &amp; Reading List Finder</h2>
+            <p style="color:var(--ink-muted) !important; margin-bottom:1.5rem;">
+                Alongside our monthly mixers, charity drives, and weekend meetups, search the Open Library catalog
+                by genre, author, or title to pick our next group read.
+            </p>
 
-    <ul style="display:inline-block;text-align:left;margin-bottom:20px">
-        <li>Monthly Social Mixers &amp; Game Nights</li>
-        <li>Community Volunteering &amp; Charity Drives</li>
-        <li>Group Workshops &amp; Guest Speaker Sessions</li>
-        <li>Outdoor Meetups &amp; Weekend Trips</li>
-    </ul>
-    <br/>
+            <form th:action="@{/activities/suggest}" method="post" th:object="${externalApiEntity}">
+                <label for="input" class="club-label">Search Book Topic, Genre, or Author</label>
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                    <input id="input" type="text" th:field="*{input}" class="club-input" style="flex:1; min-width:240px;"
+                           placeholder="Try: mystery, Dune, George Orwell, history..."/>
+                    <button type="submit" class="btn-burgundy">
+                        <i class="fas fa-search"></i> Find Book Picks
+                    </button>
+                </div>
 
-    <form th:action="@{/activities/suggest}" method="post" th:object="${externalApiEntity}" class="wbb"
-          style="display:inline-block;text-align:left!important">
-        <label for="input">Activity Type</label>
-        <input id="input" type="text" th:field="*{input}" placeholder="e.g. social, recreational, charity"/>
-        <br/>
-        <button type="submit" style="display:block;margin-top:24px!important" class="centered">Suggest Activity</button>
-        <p th:text="${externalApiEntity.output}"></p>
-    </form>
-    <br/>
-</div>
+                <div class="book-results-panel" th:if="${not #strings.isEmpty(externalApiEntity.output)}">
+                    <strong style="color:var(--burgundy-dark) !important; display:block; margin-bottom:0.4rem;">
+                        <i class="fas fa-sparkles mr-1"></i> Open Library Recommendations
+                    </strong>
+                    <span th:text="${externalApiEntity.output}"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>

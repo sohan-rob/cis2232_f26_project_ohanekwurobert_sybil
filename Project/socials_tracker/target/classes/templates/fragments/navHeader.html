@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-
 <body>
-<nav th:fragment="navbar" class="navbar nav" role="navigation" aria-label="main navigation">
+<nav th:fragment="navbar" class="navbar club-navbar" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
-        <a th:href="@{/}" class="vert-align">
-            <img src="/images/ic_launcher.png" class="logo"></span>
+        <a th:href="@{/}" class="club-brand">
+            <img src="/images/ic_launcher.png" alt="Club Logo" class="logo"/>
+            <div class="club-brand-text">
+                <span class="club-brand-name">Friends Book &amp; Social Club</span>
+                <span class="club-brand-sub">Dues &amp; Attendance Tracker</span>
+            </div>
         </a>
 
-        <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" id="burg"
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" id="burg"
            onclick="document.querySelector('.navbar-menu').classList.toggle('is-active');"
            data-target="navbarBasicExample">
             <span aria-hidden="true"></span>
@@ -16,36 +19,45 @@
             <span aria-hidden="true"></span>
         </a>
     </div>
+
     <div id="navbarBasicExample" class="navbar-menu">
         <div class="navbar-end">
+            <a th:href="@{/}" class="navbar-item top-link">
+                <i class="fas fa-home mr-2"></i> Home
+            </a>
+
             <div class="navbar-item has-dropdown is-hoverable">
-                <a th:href="@{/member}" href="/member/" class="accent navbar-link">Members</a>
-                <div class="accent-background navbar-dropdown">
-                    <a th:href="@{/member}" class="accent navbar-item">View</a>
-                    <a th:href="@{/member/list/edit}" class="accent navbar-item">List Edit</a>
+                <a th:href="@{/member}" class="navbar-link">
+                    <i class="fas fa-users mr-2"></i> Members
+                </a>
+                <div class="navbar-dropdown">
+                    <a th:href="@{/member}" class="navbar-item">
+                        <i class="fas fa-list mr-2"></i> All Members
+                    </a>
+                    <a th:href="@{/member/add}" class="navbar-item">
+                        <i class="fas fa-user-plus mr-2"></i> Add New Member
+                    </a>
                 </div>
             </div>
-            <div class="navbar-end">
-                <div class="navbar-item has-dropdown is-hoverable">
-                    <a th:href="@{/report}" href="/about" class="accent navbar-link">Reports</a>
-                    <div class="accent-background navbar-dropdown">
-                        <a th:href="@{/report/outstandingBalances}" class="accent navbar-item"
-                           th:text="#{label.report.athlete.assessor.report}">Name report-placeholder</a>
-                        <a th:href="@{/report/squash/score}" class="accent navbar-item"
-                           th:text="#{label.report.score.range}">Score range report-placeholder</a>
-                    </div>
-                </div>
-                <div class="navbar-end">
-                    <div class="navbar-item has-dropdown is-hoverable">
-                        <a th:href="@{/about}" href="/about" class="accent navbar-link">Other</a>
-                        <div class="accent-background navbar-dropdown">
-                            <a th:href="@{/about}" href="/about" class="accent navbar-item">About</a>
-                            <hr class="navbar-divider">
-                            <a th:href="@{/activities}" class="accent navbar-item">Activities</a>
-                        </div>
-                    </div>
+
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a th:href="@{/report}" class="navbar-link">
+                    <i class="fas fa-chart-bar mr-2"></i> Reports
+                </a>
+                <div class="navbar-dropdown">
+                    <a th:href="@{/report/outstandingBalances}" class="navbar-item">
+                        <i class="fas fa-file-invoice-dollar mr-2"></i> Outstanding Balances
+                    </a>
                 </div>
             </div>
+
+            <a th:href="@{/activities}" class="navbar-item top-link">
+                <i class="fas fa-book-open mr-2"></i> Book Picks (API)
+            </a>
+
+            <a th:href="@{/about}" class="navbar-item top-link">
+                <i class="fas fa-info-circle mr-2"></i> About
+            </a>
         </div>
     </div>
 </nav>

@@ -1,5 +1,6 @@
 package ca.hccis.clubdues.controllers;
 
+import ca.hccis.clubdues.bo.MemberBO;
 import ca.hccis.clubdues.jpa.entity.Member;
 import ca.hccis.clubdues.repositories.MemberRepository;
 import org.slf4j.Logger;
@@ -39,19 +40,29 @@ public class MemberController {
 
     private static final Logger logger = LoggerFactory.getLogger(MemberController.class);
 
+    /**
+     * Displays the list of all club members.
+     *
+     * @param model   Spring MVC model
+     * @param session HTTP session
+     * @return view name "member/list"
+     * @author Sybil
+     * @since 20261023
+     */
     @RequestMapping("")
     public String home(Model model, HttpSession session) {
         Iterable<Member> members = memberRepository.findAll();
         model.addAttribute("members", members);
-        model.addAttribute("memberSearch", new Member()); // Fixed: matches th:object="${memberSearch}"
+        model.addAttribute("memberSearch", new Member());
         return "member/list";
     }
 
     /**
-     * Page to delete a member entity
+     * Deletes a member entity by ID.
      *
-     * @param id ID of the member
-     * @return redirect to the list page
+     * @param model Spring MVC model
+     * @param id    ID of the member
+     * @return view name "member/list"
      * @author Sybil
      * @since 20261023
      */
@@ -65,14 +76,15 @@ public class MemberController {
         }
         Iterable<Member> members = memberRepository.findAll();
         model.addAttribute("members", members);
-        model.addAttribute("memberSearch", new Member()); // Fixed: matches th:object="${memberSearch}"
+        model.addAttribute("memberSearch", new Member());
         return "member/list";
     }
 
     /**
-     * Page to add a new member entity
+     * Displays the form to add a new member entity.
      *
-     * @param model Model
+     * @param model   Spring MVC model
+     * @param session HTTP session
      * @return add view
      * @author Sybil
      * @since 20261023
@@ -86,10 +98,12 @@ public class MemberController {
     }
 
     /**
-     * Page to edit an existing member
+     * Displays the form to edit an existing member.
      *
-     * @param id ID of the member
-     * @param model Model
+     * @param id      ID of the member
+     * @param model   Spring MVC model
+     * @param session HTTP session
+     * @return add/edit view or list view on error
      * @author Sybil
      * @since 20261023
      */
@@ -104,16 +118,17 @@ public class MemberController {
         model.addAttribute("messageError", "Could not load the member");
         Iterable<Member> members = memberRepository.findAll();
         model.addAttribute("members", members);
-        model.addAttribute("memberSearch", new Member()); // Fixed: matches th:object="${memberSearch}"
+        model.addAttribute("memberSearch", new Member());
         return "member/list";
     }
 
     /**
-     * Submit method that processes add and edit form submissions
+     * Submit method that processes add and edit form submissions, enforcing
+     * both Bean Validation annotations and custom business rules.
      *
-     * @param model Model
-     * @param request HttpServletRequest
-     * @param member Member being added or modified
+     * @param model         Spring MVC model
+     * @param request       HttpServletRequest
+     * @param member        Member being added or modified
      * @param bindingResult BindingResult
      * @return view name
      * @author Sybil
@@ -121,6 +136,12 @@ public class MemberController {
      */
     @RequestMapping("/submit")
     public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("member") Member member, BindingResult bindingResult) {
+        // Enforce custom Sprint 5 business rules
+        List<String> businessErrors = MemberBO.validateBusinessRules(member);
+        for (String err : businessErrors) {
+            bindingResult.reject("businessRuleError", err);
+        }
+
         if (bindingResult.hasErrors()) {
             logger.error("Validation error during member form submission");
             for (ObjectError error : bindingResult.getAllErrors()) {
@@ -128,17 +149,19 @@ public class MemberController {
             }
             model.addAttribute("member", member);
             model.addAttribute("memberSearch", new Member());
+            model.addAttribute("messageError", String.join(" ", businessErrors));
             return "member/add";
         }
 
+        MemberBO.calculateBalance(member);
         memberRepository.save(member);
         return "redirect:/member";
     }
 
     /**
-     * Search for a member by name
+     * Search for a member by name using the repository search method.
      *
-     * @param model Model
+     * @param model  Spring MVC model
      * @param member Member object containing search term
      * @return view for list
      * @author Sybil
@@ -149,7 +172,7 @@ public class MemberController {
         List<Member> matchingMembers = memberRepository.findByMemberNameContaining(member.getMemberName());
 
         model.addAttribute("members", matchingMembers);
-        model.addAttribute("memberSearch", member); // Fixed: ensures form retains search value
+        model.addAttribute("memberSearch", member);
         logger.debug("Searched for member name: {}", member.getMemberName());
         return "member/list";
     }
